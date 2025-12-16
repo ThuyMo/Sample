@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web bán hàng mẫu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">SHOP</div>
+          <div>
+            <div class="brand-title">Web bán hàng</div>
+            <div class="brand-sub">Mẫu UI + giỏ hàng + checkout</div>
+          </div>
+        </div>
+
+        <div class="search">
+          <input id="q" type="search" placeholder="Tìm sản phẩm..." autocomplete="off" />
+          <select id="category">
+            <option value="">Tất cả danh mục</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="btnCart" class="btn btn-primary" type="button">
+            Giỏ hàng <span id="cartCount" class="badge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero">
+          <div>
+            <h1>Mua sắm nhanh, giao diện gọn</h1>
+            <p>Demo web bán hàng: sản phẩm, lọc/tìm kiếm, giỏ hàng lưu localStorage, và checkout giả lập.</p>
+          </div>
+          <div class="hero-card">
+            <div class="kpi">
+              <div class="kpi-number" id="kpiProducts">–</div>
+              <div class="kpi-label">Sản phẩm</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-number" id="kpiFreeShip">500k</div>
+              <div class="kpi-label">Free ship từ</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-number" id="kpiSupport">24/7</div>
+              <div class="kpi-label">Hỗ trợ</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolbar">
+          <div class="muted" id="resultInfo">Đang tải...</div>
+          <div class="sort">
+            <label class="muted" for="sort">Sắp xếp</label>
+            <select id="sort">
+              <option value="pop">Phổ biến</option>
+              <option value="price_asc">Giá tăng dần</option>
+              <option value="price_desc">Giá giảm dần</option>
+              <option value="rating_desc">Đánh giá cao</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="grid" class="grid" aria-live="polite"></section>
+      </main>
+
+      <aside id="drawer" class="drawer" aria-hidden="true">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-title">Giỏ hàng</div>
+            <div class="muted" id="drawerSubtitle">0 sản phẩm</div>
+          </div>
+          <button id="btnClose" class="icon-btn" aria-label="Đóng">✕</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="drawer-footer">
+          <div class="totals">
+            <div class="row"><span class="muted">Tạm tính</span><span id="subtotal">0đ</span></div>
+            <div class="row"><span class="muted">Vận chuyển</span><span id="shipping">0đ</span></div>
+            <div class="row total"><span>Tổng</span><span id="total">0đ</span></div>
+          </div>
+
+          <button id="btnCheckout" class="btn btn-primary btn-full" type="button">Thanh toán</button>
+          <button id="btnClear" class="btn btn-ghost btn-full" type="button">Xoá giỏ</button>
+          <div class="muted tiny">Demo: đơn hàng trả về từ API, không thanh toán thật.</div>
+        </div>
+      </aside>
+
+      <div id="backdrop" class="backdrop" hidden></div>
+
+      <dialog id="checkoutDialog" class="dialog">
+        <form id="checkoutForm" method="dialog" class="dialog-body">
+          <div class="dialog-head">
+            <div>
+              <div class="drawer-title">Thông tin nhận hàng</div>
+              <div class="muted">Nhập nhanh để tạo đơn hàng demo</div>
+            </div>
+            <button class="icon-btn" value="cancel" aria-label="Đóng">✕</button>
+          </div>
+
+          <div class="form">
+            <label>
+              <span>Họ tên</span>
+              <input name="name" required placeholder="Nguyễn Văn A" />
+            </label>
+            <label>
+              <span>Số điện thoại</span>
+              <input name="phone" required inputmode="tel" placeholder="09xxxxxxxx" />
+            </label>
+            <label>
+              <span>Địa chỉ</span>
+              <textarea name="address" required rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện..."></textarea>
+            </label>
+          </div>
+
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" value="cancel" type="button" id="btnCancelCheckout">Huỷ</button>
+            <button class="btn btn-primary" value="ok" type="submit" id="btnSubmitCheckout">Tạo đơn hàng</button>
+          </div>
+
+          <div id="orderResult" class="order-result" hidden></div>
+        </form>
+      </dialog>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
